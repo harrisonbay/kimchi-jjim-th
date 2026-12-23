@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>หมูสามชั้นตุ๋นกิมจิ (กิมจิจิมหมูสามชั้น) — สูตรประยุกต์จากอาจารย์แบคจงวอน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f5ede2;
+      --surface-note: #fff8ea;
+      --surface-warn: #fff3e6;
+      --ink: #1f1916;
+      --ink-soft: #544740;
+      --ink-muted: #7d6d64;
+      --accent: #b8291e;
+      --accent-dark: #8e1c13;
+      --accent-soft: #fbeae7;
+      --gold: #a5640f;
+      --gold-border: #e5b869;
+      --border: #e7ddd1;
+      --shadow: 0 2px 14px rgba(31, 25, 22, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14110f;
+        --surface: #1e1a17;
+        --surface-soft: #27211d;
+        --surface-note: #282118;
+        --surface-warn: #2f2116;
+        --ink: #f4eee7;
+        --ink-soft: #cfc3b8;
+        --ink-muted: #9e8f83;
+        --accent: #ef5a4a;
+        --accent-dark: #ff7a6b;
+        --accent-soft: #3a1f1c;
+        --gold: #f0b65c;
+        --gold-border: #6e4e20;
+        --border: #332c26;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Thai", "Sukhumvit Set", "Thonburi", "Sarabun", "Leelawadee UI", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #9b2016 0%, #7d170f 100%);
+      color: #fff;
+      padding: 28px 18px 34px;
+      margin-bottom: 24px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero {
+        background: linear-gradient(180deg, #6f1811 0%, #490f0a 100%);
+      }
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 700px) {
+      .hero {
+        padding: 40px 24px 42px;
+      }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(25px, 4.6vw, 34px);
+      line-height: 1.38;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .pill-warn {
+      background: #ffd670;
+      border-color: #ffd670;
+      color: #2c1a00;
+    }
+
+    .hero-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      aspect-ratio: 602 / 338;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    /* Callout banner */
+    .household-note {
+      background: var(--surface-warn);
+      border: 1.5px solid var(--gold-border);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .household-note-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .household-note ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* Quick action bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-chip, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-chip:hover, .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px 28px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .section-tag {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .intro-text {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    /* Ingredients checklist */
+    .ingredients-meta {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .ing-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .ing-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ing-row:last-child {
+      border-bottom: none;
+    }
+
+    .ing-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 6px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: background 0.12s ease;
+    }
+
+    .ing-label:hover {
+      background: var(--surface-soft);
+    }
+
+    .ing-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 5px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ing-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ing-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ing-kr {
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .ing-sub {
+      display: block;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .ing-qty {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      text-align: right;
+      font-size: 16px;
+      padding-top: 1px;
+    }
+
+    .ing-label input:checked ~ .ing-main,
+    .ing-label input:checked ~ .ing-qty {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+
+    .ing-highlight {
+      background: var(--surface-warn);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      margin: 6px 0;
+      border-bottom: 1.5px solid var(--gold-border) !important;
+    }
+
+    .ing-highlight .ing-label {
+      padding: 12px 12px;
+    }
+
+    .ing-highlight .ing-qty {
+      color: var(--gold);
+    }
+
+    .badge-inline {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--gold);
+      color: #fff;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge-inline {
+        color: #1f1400;
+      }
+    }
+
+    /* Prep & Step items */
+    .step-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-item:first-of-type {
+      padding-top: 4px;
+    }
+
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-num-prep {
+      background: var(--surface-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .step-title {
+      font-size: 18px;
+      line-height: 1.65;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .timer-chip {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+
+    .chef-explain {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 13px 16px;
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+
+    /* Photo grids */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .photo-grid.single {
+      max-width: 602px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 560px) {
+      .photo-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .photo-grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 740px) {
+      .photo-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .photo-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      break-inside: avoid;
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 602 / 338;
+      object-fit: cover;
+      background: #1a1715;
+      cursor: zoom-in;
+    }
+
+    .photo-card figcaption {
+      padding: 9px 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .photo-card.warn-card {
+      border: 2px solid var(--gold-border);
+      background: var(--surface-warn);
+    }
+
+    .photo-card.warn-card figcaption {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Tip & Closing */
+    .tip-box {
+      background: var(--surface-note);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 16px 0 18px;
+    }
+
+    .tip-label {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .closing-text {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      padding-top: 8px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Photo lightbox */
+    dialog.lightbox {
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(94vw, 900px);
+      max-height: 92vh;
+      overflow: visible;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-cap {
+      color: #fff;
+      font-size: 15px;
+      text-align: center;
+      padding: 4px 12px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 999px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 14px;
+      }
+      .action-bar, dialog {
+        display: none !important;
+      }
+      .hero {
+        background: #8e1c13 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card {
+        box-shadow: none;
+        border-color: #ddd;
+        padding: 16px;
+      }
+      .step-item, .photo-card, .household-note, .tip-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">สูตรอาหารเกาหลีทำเองที่บ้าน · แปลครบทุกข้อความ + รูปถ่ายจริงทั้ง 28 รูป</span>
+        <h1>หมูสามชั้นตุ๋นกิมจิ (กิมจิจิมหมูสามชั้น)</h1>
+        <p class="hero-sub">วิธีทำโดยประยุกต์จากสูตรอาจารย์แบคจงวอน<br>ต้นฉบับ: 삼겹살 김치찜, 백종원 선생님 레시피를 응용해서 만드는 방법</p>
+        <div class="hero-meta">
+          <span class="pill">สำหรับ 2–3 ที่</span>
+          <span class="pill">ใช้เวลา 1 ชั่วโมงขึ้นไป</span>
+          <span class="pill pill-warn">ลดหวานเหลือ 1/4 (½ ช้อน)</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/28.jpg" alt="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว" width="602" height="338" data-zoom="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="action-bar" aria-label="ทางลัดหัวข้อ">
+      <div class="nav-chips">
+        <a class="nav-chip" href="#ingredients">วัตถุดิบ</a>
+        <a class="nav-chip" href="#prep">เตรียมวัตถุดิบ</a>
+        <a class="nav-chip" href="#steps">ขั้นตอนการทำ (1–9)</a>
+        <a class="nav-chip" href="#tips">เคล็ดลับข้าวผัด</a>
+      </div>
+      <button type="button" class="btn-ghost" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+    </nav>
+
+    <!-- Household adaptation note -->
+    <section class="household-note" aria-label="หมายเหตุสำคัญสำหรับคนทำอาหาร">
+      <div class="household-note-title">หมายเหตุสำคัญก่อนเริ่มทำ</div>
+      <ul>
+        <li><strong>ปรับลดความหวานเหลือ 1/4 ของสูตรเดิม:</strong> สูตรต้นฉบับใส่น้ำเชื่อมโอลิโก (หรือน้ำตาล) 2 ช้อน — <strong>ให้ลดเหลือแค่ ½ ช้อน (ครึ่งช้อน)</strong> เท่านั้น</li>
+        <li><strong>พริกป่นเกาหลี (고춧가루):</strong> ต้องใช้พริกป่นเกาหลี อย่าใช้พริกป่นไทยแทนในปริมาณเท่ากัน เพราะพริกป่นไทยเผ็ดกว่ามาก</li>
+        <li><strong>การตวง:</strong> 1 ช้อน = ช้อนกินข้าว (ประมาณ 1 ช้อนโต๊ะ / 15 มล.) · น้ำ 1 ถ้วย = ถ้วยกระดาษเกาหลี (ประมาณ 180 มล. รวม 3 ถ้วย ≈ 540 มล. หรือกะให้พอท่วมหมูสามชั้นเล็กน้อย)</li>
+      </ul>
+    </section>
+
+    <!-- Verbatim Introduction -->
+    <section class="card">
+      <div class="section-header">
+        <h2>แนะนำเมนู</h2>
+        <span class="section-tag">Chef Kim의 뚝딱 레시피 · 18 ส.ค. 2021</span>
+      </div>
+      <p class="intro-text">
+        จากกระแสแคมป์ปิ้งที่มาแรงเพราะโควิด-19 มีอาหารจานหนึ่งที่ได้รับความนิยมขึ้นมาพร้อมกันในฐานะเมนูแคมป์ปิ้ง นั่นก็คือ <strong>หมูสามชั้นชิ้นใหญ่ตุ๋นกิมจิ (ทงซัมกยอบ กิมจิจิม)</strong> ซึ่งเป็นอาหารที่มีหัวใจสำคัญอยู่ที่การย่างเนื้อหมูให้ผิวด้านนอกกรอบ แล้วใส่กิมจิผักกาดขาวลงไปทั้งหัว เพื่อเคี่ยว/ทอดให้สุกในน้ำมันหมู นอกจากหน้าตาจะดูอลังการสะดุดตาแล้ว ยังเป็นรสชาติที่คนเกาหลีคุ้นเคยและถูกปาก จึงยิ่งเป็นเมนูที่น่าทานมากขึ้นไปอีก วันนี้จะมาแนะนำสูตรหมูสามชั้นชิ้นใหญ่ตุ๋นกิมจิแบบอาจารย์แบคจงวอน ที่สามารถทำได้ง่ายๆ ด้วยวัตถุดิบที่มีอยู่ในบ้าน แม้หมูสามชั้นชิ้นใหญ่ตุ๋นกิมจิที่นำมาแนะนำวันนี้จะมีลักษณะเป็นอาหารที่ต้องเคี่ยว จึงใช้เวลามากกว่า 1 ชั่วโมง แต่รับรองได้เลยว่ารสชาติอร่อยเกินคุ้มกับเวลาและความตั้งใจที่ทุ่มเทลงไปอย่างแน่นอน
+      </p>
+    </section>
+
+    <!-- Ingredients -->
+    <section class="card" id="ingredients">
+      <div class="section-header">
+        <h2>[วัตถุดิบ]</h2>
+        <button type="button" class="btn-ghost" id="reset-checks">ล้างติ๊กทั้งหมด</button>
+      </div>
+      <div class="ingredients-meta">
+        <span><strong>เกณฑ์ปริมาณ:</strong> สำหรับ 2–3 ที่</span>
+        <span><strong>การตวง:</strong> ช้อนกินข้าว, ถ้วยกระดาษ (~180 มล.)</span>
+      </div>
+      <ul class="ing-list">
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-1">
+            <span class="ing-main">
+              <span class="ing-name">หมูสามชั้นชิ้นใหญ่ไม่หั่น</span>
+              <span class="ing-kr">(통삼겹)</span>
+              <span class="ing-sub">ประมาณ 2 เส้น ความหนาประมาณ 2.5 ซม.</span>
+            </span>
+            <span class="ing-qty">600 กรัม</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-2">
+            <span class="ing-main">
+              <span class="ing-name">พริกไทยดำเม็ด (สำหรับบด)</span>
+              <span class="ing-kr">(통후추)</span>
+            </span>
+            <span class="ing-qty">เล็กน้อย</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-3">
+            <span class="ing-main">
+              <span class="ing-name">กิมจิผักกาดขาว (ทั้งชิ้น ไม่หั่น)</span>
+              <span class="ing-kr">(김치)</span>
+            </span>
+            <span class="ing-qty">¼ หัว</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-4">
+            <span class="ing-main">
+              <span class="ing-name">น้ำกิมจิ</span>
+              <span class="ing-kr">(김치국물)</span>
+            </span>
+            <span class="ing-qty">2 ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-5">
+            <span class="ing-main">
+              <span class="ing-name">เต้าเจี้ยวเกาหลี (ทเวนจัง)</span>
+              <span class="ing-kr">(된장)</span>
+            </span>
+            <span class="ing-qty">1 ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-6">
+            <span class="ing-main">
+              <span class="ing-name">ซีอิ๊วเกาหลีสำหรับต้มซุป (กุกคันจัง)</span>
+              <span class="ing-kr">(국간장)</span>
+            </span>
+            <span class="ing-qty">2 ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-7">
+            <span class="ing-main">
+              <span class="ing-name">กระเทียมสับละเอียด</span>
+              <span class="ing-kr">(다진마늘)</span>
+            </span>
+            <span class="ing-qty">1 ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-8">
+            <span class="ing-main">
+              <span class="ing-name">พริกป่นเกาหลี (โคชูการู)</span>
+              <span class="ing-kr">(고춧가루)</span>
+              <span class="ing-sub">ใช้พริกป่นเกาหลีเท่านั้น (อย่าใช้พริกป่นไทยแทนในปริมาณเท่ากัน)</span>
+            </span>
+            <span class="ing-qty">2 ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row ing-highlight">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-9">
+            <span class="ing-main">
+              <span class="ing-name">น้ำเชื่อมโอลิโก (โอลิโกดัง)</span>
+              <span class="ing-kr">(올리고당)</span>
+              <span class="ing-sub"><span class="badge-inline">ลดหวานเหลือ 1/4</span> สูตรเดิมใส่ 2 ช้อน — ปรับเหลือ ½ ช้อน (ใช้น้ำตาลทราย ½ ช้อนแทนได้)</span>
+            </span>
+            <span class="ing-qty">½ ช้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-10">
+            <span class="ing-main">
+              <span class="ing-name">น้ำเปล่า</span>
+              <span class="ing-kr">(물)</span>
+              <span class="ing-sub">ประมาณ 540 มล. หรือพอท่วมหมูสามชั้นเล็กน้อย</span>
+            </span>
+            <span class="ing-qty">ประมาณ 3 ถ้วย</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-11">
+            <span class="ing-main">
+              <span class="ing-name">หอมหัวใหญ่</span>
+              <span class="ing-kr">(양파)</span>
+            </span>
+            <span class="ing-qty">½ ลูก</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-12">
+            <span class="ing-main">
+              <span class="ing-name">พริกเขียวเกาหลี (พริกชองยาง)</span>
+              <span class="ing-kr">(청양고추)</span>
+              <span class="ing-sub">1–2 เม็ด ตามความเผ็ดที่ชอบ</span>
+            </span>
+            <span class="ing-qty">2 เม็ด</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-13">
+            <span class="ing-main">
+              <span class="ing-name">ต้นหอมญี่ปุ่น / ต้นหอมเกาหลีต้นใหญ่</span>
+              <span class="ing-kr">(대파)</span>
+            </span>
+            <span class="ing-qty">1 ต้น</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-14">
+            <span class="ing-main">
+              <span class="ing-name">เต้าหู้ขาว (แบบก้อน)</span>
+              <span class="ing-kr">(두부)</span>
+            </span>
+            <span class="ing-qty">1 ก้อน</span>
+          </label>
+        </li>
+        <li class="ing-row">
+          <label class="ing-label">
+            <input type="checkbox" data-key="ing-15">
+            <span class="ing-main">
+              <span class="ing-name">งาขาวคั่ว</span>
+              <span class="ing-kr">(통깨)</span>
+            </span>
+            <span class="ing-qty">เล็กน้อย</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Ingredient Prep -->
+    <section class="card" id="prep">
+      <div class="section-header">
+        <h2>[การเตรียมวัตถุดิบ]</h2>
+        <span class="section-tag">4 ขั้นตอน · รูปที่ 1–5 (แตะรูปเพื่อขยาย)</span>
+      </div>
+
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num step-num-prep">1</span>
+          <h3 class="step-title">หั่นหอมหัวใหญ่ ½ ลูก เป็นเส้นบางๆ</h3>
+        </div>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/01.jpg" alt="หอมหัวใหญ่ ½ ลูก" width="602" height="338" data-zoom="หอมหัวใหญ่ ½ ลูก">
+            <figcaption>หอมหัวใหญ่ ½ ลูก</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/02.jpg" alt="หอมหัวใหญ่ที่หั่นเป็นเส้นบางแล้ว" width="602" height="338" data-zoom="หั่นหอมหัวใหญ่เป็นเส้นบางๆ">
+            <figcaption>หั่นหอมหัวใหญ่เป็นเส้นบางๆ</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num step-num-prep">2</span>
+          <h3 class="step-title">ซอยพริกเขียวเกาหลี (พริกชองยาง) 1–2 เม็ด เป็นชิ้นเล็กๆ</h3>
+        </div>
+        <div class="photo-grid single">
+          <figure class="photo-card">
+            <img src="images/03.jpg" alt="พริกเขียวเกาหลี 2 เม็ด" width="602" height="338" data-zoom="พริกเขียวเกาหลี 2 เม็ด">
+            <figcaption>พริกเขียวเกาหลี 2 เม็ด</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num step-num-prep">3</span>
+          <h3 class="step-title">ซอยต้นหอมญี่ปุ่น (ต้นหอมเกาหลี) 1 ต้น เป็นชิ้นเล็กๆ</h3>
+        </div>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/04.jpg" alt="ต้นหอมญี่ปุ่น 1 ต้น" width="602" height="338" data-zoom="ต้นหอมญี่ปุ่น 1 ต้น">
+            <figcaption>ต้นหอมญี่ปุ่น 1 ต้น</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/05.jpg" alt="ลักษณะผักที่เตรียมไว้เรียบร้อยแล้ว" width="602" height="338" data-zoom="ลักษณะผักที่เตรียมไว้เรียบร้อยแล้ว">
+            <figcaption>ลักษณะผักที่เตรียมไว้เรียบร้อยแล้ว</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num step-num-prep">4</span>
+          <h3 class="step-title">หั่นเต้าหู้ขาว 1 ก้อน เป็นชิ้นขนาดพอดีคำ เตรียมไว้</h3>
+        </div>
+      </article>
+    </section>
+
+    <!-- Cooking Steps -->
+    <section class="card" id="steps">
+      <div class="section-header">
+        <h2>[ขั้นตอนการทำ]</h2>
+        <span class="section-tag">9 ขั้นตอน · รูปที่ 6–28 (แตะรูปเพื่อขยาย)</span>
+      </div>
+
+      <!-- Step 1 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h3 class="step-title">บดพริกไทยดำเม็ดโรยปรุงรสเบื้องต้นบนหมูสามชั้นชิ้นใหญ่ 600 กรัม (หนา 2.5 ซม.) แล้วย่าง/จี่ด้วยไฟแรงจนผิวด้านนอกกรอบ</h3>
+        </div>
+        <p class="chef-explain">
+          ปกติเวลาทำอาหารประเภทตุ๋น มักจะต้มเนื้อหรือปิดฝาอบด้วยไอน้ำให้เนื้อสุกชุ่มฉ่ำ แต่หัวใจสำคัญของหมูสามชั้นตุ๋นกิมจิสูตรนี้คือการย่างเนื้อให้ผิวด้านนอกกรอบ การใช้ไฟแรงในระดับที่เนื้อยังไม่ไหม้เพื่อจี่ผิวเนื้อด้านนอกอย่างรวดเร็ว (Searing) จะทำให้เกิดปฏิกิริยาเมลลาร์ด (Maillard reaction) ซึ่งช่วยให้ผิวด้านนอกกรอบและดึงกลิ่นหอมกับรสชาติของเนื้อหมูออกมาได้สูงสุด บางครั้งอาจมีคนที่คิดว่าไหนๆ ก็ต้องใส่เครื่องปรุงลงไปเคี่ยวอยู่แล้ว จึงไม่รู้สึกว่าจำเป็นต้องย่างให้กรอบ แต่ขอบอกไว้ล่วงหน้าเลยว่า ยิ่งย่างให้ผิวกรอบมากเท่าไร ก็ยิ่งช่วยเก็บกักรสชาติและกลิ่นหอมของเนื้อหมูไว้ได้ครบถ้วน แถมยังช่วยให้เครื่องปรุงซึมเข้าเนื้อได้ดียิ่งขึ้นอีกด้วย
+        </p>
+        <div class="photo-grid cols-3">
+          <figure class="photo-card">
+            <img src="images/06.jpg" alt="บดพริกไทยดำเม็ดลงบนหมูสามชั้นในกระทะ" width="602" height="338" data-zoom="บดพริกไทยดำลงบนหมูสามชั้นชิ้นใหญ่">
+            <figcaption>บดพริกไทยดำลงบนหมูสามชั้นชิ้นใหญ่</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/07.jpg" alt="ลักษณะหลังโรยพริกไทยดำ" width="602" height="338" data-zoom="ลักษณะหลังโรยพริกไทยดำ">
+            <figcaption>ลักษณะหลังโรยพริกไทยดำ</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/08.jpg" alt="ลักษณะหลังย่างจนผิวด้านนอกกรอบ" width="602" height="338" data-zoom="ลักษณะหลังย่างจนผิวด้านนอกกรอบ">
+            <figcaption>ลักษณะหลังย่างจนผิวด้านนอกกรอบ</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h3 class="step-title">ใส่กิมจิ ¼ หัวลงไปทั้งชิ้นในน้ำมันที่ออกมาจากหมูสามชั้น แล้วย่าง/ผัดไปด้วยกัน ในขั้นตอนนี้ให้เติมน้ำกิมจิ 2 ช้อนลงไปด้วย</h3>
+        </div>
+        <p class="chef-explain">
+          ในบรรดากระทะปิ้งย่างสำหรับแคมป์ปิ้งที่กำลังเป็นที่นิยมในช่วงนี้ จะมีกระทะแบบที่มีความลาดเอียงและลึกขึ้นเล็กน้อยตรงกลาง หากมีกระทะปิ้งย่างแบบนี้เตรียมไว้ จะช่วยให้น้ำมันหมูสามชั้นไหลมารวมกันตรงกลาง ทำให้ย่างกิมจิได้อร่อยยิ่งขึ้น แต่สามารถใช้กระทะทำอาหารในบ้านทั่วไปทำได้เช่นกัน ไม่มีปัญหา
+        </p>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/09.jpg" alt="ลักษณะเมื่อรวมน้ำมันหมูไว้ตรงกลาง" width="602" height="338" data-zoom="ลักษณะเมื่อรวมน้ำมันหมูไว้ตรงกลาง">
+            <figcaption>ลักษณะเมื่อรวมน้ำมันหมูไว้ตรงกลาง</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/10.jpg" alt="กิมจิ ¼ หัว" width="602" height="338" data-zoom="กิมจิ ¼ หัว">
+            <figcaption>กิมจิ ¼ หัว</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h3 class="step-title">ใส่เต้าเจี้ยวเกาหลี (ทเวนจัง) 1 ช้อน, ซีอิ๊วต้มซุป (กุกคันจัง) 2 ช้อน, กระเทียมสับละเอียด 1 ช้อน, พริกป่นเกาหลี 2 ช้อน, น้ำเชื่อมโอลิโก ½ ช้อน <span class="badge-inline">ลดหวานจากสูตรเดิม 2 ช้อน</span> (สามารถใช้น้ำตาลทราย ½ ช้อนแทนได้) แล้วสุดท้ายเติมน้ำเปล่าลงไปแค่พอท่วมหมูสามชั้นเล็กน้อย</h3>
+        </div>
+        <div class="photo-grid cols-3">
+          <figure class="photo-card">
+            <img src="images/11.jpg" alt="เต้าเจี้ยวเกาหลี 1 ช้อน" width="602" height="338" data-zoom="เต้าเจี้ยวเกาหลี (ทเวนจัง) 1 ช้อน">
+            <figcaption>เต้าเจี้ยวเกาหลี (ทเวนจัง) 1 ช้อน</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/12.jpg" alt="ซีอิ๊วต้มซุป 2 ช้อน" width="602" height="338" data-zoom="ซีอิ๊วต้มซุป (กุกคันจัง) 2 ช้อน">
+            <figcaption>ซีอิ๊วต้มซุป (กุกคันจัง) 2 ช้อน</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/13.jpg" alt="กระเทียมสับละเอียด 1 ช้อน" width="602" height="338" data-zoom="กระเทียมสับละเอียด 1 ช้อน">
+            <figcaption>กระเทียมสับละเอียด 1 ช้อน</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/14.jpg" alt="พริกป่นเกาหลี 2 ช้อน" width="602" height="338" data-zoom="พริกป่นเกาหลี 2 ช้อน">
+            <figcaption>พริกป่นเกาหลี 2 ช้อน</figcaption>
+          </figure>
+          <figure class="photo-card warn-card">
+            <img src="images/15.jpg" alt="น้ำเชื่อมโอลิโก ½ ช้อน" width="602" height="338" data-zoom="น้ำเชื่อมโอลิโก ½ ช้อน (ลดหวานจากสูตรเดิม 2 ช้อน)">
+            <figcaption>น้ำเชื่อมโอลิโก ½ ช้อน (ลดหวานจากสูตรเดิม 2 ช้อน)</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/16.jpg" alt="น้ำเปล่าประมาณ 3 ถ้วย" width="602" height="338" data-zoom="น้ำเปล่าประมาณ 3 ถ้วย">
+            <figcaption>น้ำเปล่าประมาณ 3 ถ้วย</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 4 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <h3 class="step-title">คนให้เครื่องปรุงที่ใส่ลงไปละลายเข้ากับน้ำดี แล้วตั้งไฟเคี่ยวทิ้งไว้แบบนั้นนาน 30 นาทีขึ้นไป <span class="timer-chip">เคี่ยว 30 นาที+</span></h3>
+        </div>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/17.jpg" alt="ลักษณะตอนคนเครื่องปรุงให้ละลายในน้ำ" width="602" height="338" data-zoom="ลักษณะตอนคนเครื่องปรุงให้ละลายในน้ำ">
+            <figcaption>ลักษณะตอนคนเครื่องปรุงให้ละลายในน้ำ</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/18.jpg" alt="เคี่ยว 30 นาที" width="602" height="338" data-zoom="เคี่ยว 30 นาที">
+            <figcaption>เคี่ยว 30 นาที</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 5 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">5</span>
+          <h3 class="step-title">เพื่อให้เครื่องปรุงซึมเข้าเนื้อกิมจิและหมูสามชั้นได้ดี ให้คอยพลิกกลับด้านเป็นระยะระหว่างเคี่ยว</h3>
+        </div>
+        <div class="photo-grid single">
+          <figure class="photo-card">
+            <img src="images/19.jpg" alt="ลักษณะตอนพลิกกลับด้าน" width="602" height="338" data-zoom="ลักษณะตอนพลิกกลับด้าน">
+            <figcaption>ลักษณะตอนพลิกกลับด้าน</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 6 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">6</span>
+          <h3 class="step-title">เมื่อน้ำซุปงวดลงประมาณครึ่งหนึ่ง ให้ใส่หอมหัวใหญ่ ½ ลูก, พริกเขียวเกาหลี 1–2 เม็ด และต้นหอมญี่ปุ่น 1 ต้นที่หั่นเตรียมไว้ลงไป แล้วใส่เต้าหู้ที่หั่นเป็นชิ้นขนาดพอดีคำลงไป</h3>
+        </div>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/20.jpg" alt="หอมหัวใหญ่ ½ ลูก" width="602" height="338" data-zoom="หอมหัวใหญ่ ½ ลูก">
+            <figcaption>หอมหัวใหญ่ ½ ลูก</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/21.jpg" alt="พริกเขียวเกาหลี 1–2 เม็ด" width="602" height="338" data-zoom="พริกเขียวเกาหลี 1–2 เม็ด">
+            <figcaption>พริกเขียวเกาหลี 1–2 เม็ด</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/22.jpg" alt="ต้นหอมญี่ปุ่น 1 ต้น" width="602" height="338" data-zoom="ต้นหอมญี่ปุ่น 1 ต้น">
+            <figcaption>ต้นหอมญี่ปุ่น 1 ต้น</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/23.jpg" alt="เต้าหู้ขาว 1 ก้อน" width="602" height="338" data-zoom="เต้าหู้ขาว 1 ก้อน">
+            <figcaption>เต้าหู้ขาว 1 ก้อน</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 7 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">7</span>
+          <h3 class="step-title">ตัดเนื้อหมูเป็นชิ้นขนาดพอดีคำ และฉีก/ตัดกิมจิตามแนวยาวให้เป็นชิ้นขนาดพอดีคำด้วย</h3>
+        </div>
+        <p class="chef-explain">
+          ต้องตัดกิมจิตามแนวยาวเหมือนการฉีกเป็นเส้นๆ เพราะนอกจากจะอร่อยกว่าแล้ว ตอนทานทีหลังยังสามารถนำกิมจิมาห่อเนื้อหมูทานคู่กันได้ด้วย
+        </p>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/24.jpg" alt="ลักษณะตอนตัดเนื้อหมู" width="602" height="338" data-zoom="ลักษณะตอนตัดเนื้อหมู">
+            <figcaption>ลักษณะตอนตัดเนื้อหมู</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/25.jpg" alt="ลักษณะตอนฉีก/ตัดกิมจิ" width="602" height="338" data-zoom="ลักษณะตอนฉีก/ตัดกิมจิ">
+            <figcaption>ลักษณะตอนฉีก/ตัดกิมจิ</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 8 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">8</span>
+          <h3 class="step-title">ขั้นตอนสุดท้าย ต้มเคี่ยวต่ออีกประมาณ 10 นาที ให้น้ำซอสเครื่องปรุงงวดเข้มข้น <span class="timer-chip">เคี่ยวต่อ 10 นาที</span></h3>
+        </div>
+        <div class="photo-grid single">
+          <figure class="photo-card">
+            <img src="images/26.jpg" alt="ลักษณะหลังเคี่ยวต่อ 10 นาที" width="602" height="338" data-zoom="ลักษณะหลังเคี่ยวต่อ 10 นาที">
+            <figcaption>ลักษณะหลังเคี่ยวต่อ 10 นาที</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Step 9 -->
+      <article class="step-item">
+        <div class="step-head">
+          <span class="step-num">9</span>
+          <h3 class="step-title">โรยงาขาวคั่วปิดท้ายให้น่ารับประทาน เป็นอันเสร็จสมบูรณ์</h3>
+        </div>
+        <div class="photo-grid cols-2">
+          <figure class="photo-card">
+            <img src="images/27.jpg" alt="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว" width="602" height="338" data-zoom="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว">
+            <figcaption>หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="images/28.jpg" alt="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว" width="602" height="338" data-zoom="หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว">
+            <figcaption>หมูสามชั้นตุ๋นกิมจิที่ทำเสร็จแล้ว</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tip & Closing (Verbatim) -->
+    <section class="card" id="tips">
+      <div class="section-header">
+        <h2>เคล็ดลับทานให้อร่อยยิ่งขึ้น</h2>
+      </div>
+      <p class="intro-text">
+        ต่อไปนี้จะขอแชร์วิธีทานหมูสามชั้นตุ๋นกิมจิ ซึ่งมีเสน่ห์แตกต่างจากแกงกิมจิ (กิมจิชิเก) อย่างสิ้นเชิง ให้อร่อยมากยิ่งขึ้น
+      </p>
+      <div class="tip-box">
+        <span class="tip-label">Tip 1 · ข้าวผัดกิมจิปิดท้ายมื้อ</span>
+        <p class="intro-text">
+          ถ้าเอาวัตถุดิบที่เหลืออยู่เล็กน้อยมาผัดทำเป็นข้าวผัดกิมจิ จะยิ่งทานได้อร่อยมากขึ้นไปอีก สำหรับคนเกาหลีแล้วชอบทานข้าวผัดปิดท้ายมื้ออาหารมาก ถึงขนาดมีคำพูดกันว่ามี “กระเพาะสำหรับข้าวผัด” เหลือไว้หลังทานอาหารเลยทีเดียว แค่ใช้กรรไกรตัดซอสเครื่องปรุง เนื้อหมู และกิมจิที่เหลืออยู่เล็กน้อยให้เป็นชิ้นละเอียด แล้วใส่ข้าวสวยลงไปผัดให้เข้ากัน ก็จะได้เมนูใหม่ที่ใช้ประโยชน์จากหมูสามชั้นตุ๋นกิมจิได้อย่างคุ้มค่าถึง 200% และหากโรยสาหร่ายปรุงรสหรือมอสซาเรลลาชีสเพิ่มตามชอบ ก็จะยิ่งได้ข้าวผัดที่อร่อยมากขึ้นไปอีก
+        </p>
+      </div>
+      <p class="closing-text">
+        ทั้งหมดนี้คือสูตรหมูสามชั้นชิ้นใหญ่ตุ๋นกิมจิแบบอาจารย์แบคจงวอน ที่สามารถทำได้ง่ายๆ ด้วยวัตถุดิบที่มีอยู่ในบ้าน ส่วนตัวคิดว่าหมูสามชั้นตุ๋นกิมจินี้มีจุดเด่นทั้งความง่ายในการทำและหน้าตาที่ดูอลังการน่าประทับใจ เป็นเมนูยอดเยี่ยมที่ขอแนะนำเวลาเชิญคนรู้จักมาทานข้าวที่บ้าน หรือเวลาไปแคมป์ปิ้งแล้วอยากทำอาหารอร่อยๆ ทานกัน
+      </p>
+    </section>
+
+    <footer>
+      <div>แปลฉบับเต็มจากต้นฉบับภาษาเกาหลีพร้อมรูปถ่ายจริงครบทั้ง 28 รูป · ปรับลดน้ำเชื่อม/น้ำตาลเหลือ 1/4 (½ ช้อน)</div>
+      <div>ต้นฉบับ: <a href="https://chef-choice.tistory.com/m/10" target="_blank" rel="noopener noreferrer">https://chef-choice.tistory.com/m/10</a></div>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="ดูรูปขยาย">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var STORE_KEY = 'kimchi-jjim-th-checks-v1';
+      var boxes = document.querySelectorAll('input[type="checkbox"][data-key]');
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        boxes.forEach(function (box) {
+          if (saved[box.dataset.key]) box.checked = true;
+          box.addEventListener('change', function () {
+            saved[box.dataset.key] = box.checked;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+          });
+        });
+        var resetBtn = document.getElementById('reset-checks');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = false; });
+            try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+          });
+        }
+      } catch (e) {}
+
+      var dlg = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCap = document.getElementById('lb-cap');
+      if (dlg && dlg.showModal) {
+        document.querySelectorAll('img[data-zoom]').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lbCap.textContent = img.dataset.zoom || img.alt || '';
+            dlg.showModal();
+          });
+        });
+        dlg.addEventListener('click', function () { dlg.close(); });
+      }
+    })();
+  </script>
+</body>
+</html>
